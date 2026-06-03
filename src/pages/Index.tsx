@@ -1,17 +1,44 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import React, { useState } from "react";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { AddTodo } from "@/components/todo/AddTodo";
+import { TodoList } from "@/components/todo/TodoList";
+import { v4 as uuidv4 } from "uuid";
 
-import { MadeWithDyad } from "@/components/made-with-dyad";
+interface Todo {
+  id: string;
+  title: string;
+  completed: boolean;
+}
 
 const Index = () => {
+  const [todos, setTodos] = useState<Todo[]>([]);
+
+  const addTodo = (title: string) => {
+    const newTodo: Todo = { id: uuidv4(), title, completed: false };
+    setTodos((prev) => [newTodo, ...prev]);
+  };
+
+  const toggleTodo = (id: string) => {
+    setTodos((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)),
+    );
+  };
+
+  const deleteTodo = (id: string) => {
+    setTodos((prev) => prev.filter((t) => t.id !== id));
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-gray-600">
-          Start building your amazing project here!
-        </p>
-      </div>
-      <MadeWithDyad />
+    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle className="text-2xl text-center">Todo App</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <AddTodo onAdd={addTodo} />
+          <TodoList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
+        </CardContent>
+      </Card>
     </div>
   );
 };
