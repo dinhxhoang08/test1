@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { AddTodo } from "@/components/todo/AddTodo";
 import { TodoList } from "@/components/todo/TodoList";
@@ -11,7 +11,16 @@ interface Todo {
 }
 
 const Index = () => {
-  const [todos, setTodos] = useState<Todo[]>([]);
+  // Initialize state from localStorage if available
+  const [todos, setTodos] = useState<Todo[]>(() => {
+    const saved = localStorage.getItem("dyad-todo-items");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  // Save todos to localStorage whenever they change
+  useEffect(() => {
+    localStorage.setItem("dyad-todo-items", JSON.stringify(todos));
+  }, [todos]);
 
   const addTodo = (title: string) => {
     const newTodo: Todo = { id: uuidv4(), title, completed: false };
