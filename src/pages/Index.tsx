@@ -3,6 +3,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/componen
 import { Button } from "@/components/ui/button";
 import { AddTodo } from "@/components/todo/AddTodo";
 import { TodoList } from "@/components/todo/TodoList";
+import { Logo } from "@/components/Logo";
 import { v4 as uuidv4 } from "uuid";
 
 interface Todo {
@@ -41,19 +42,24 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 to-background p-4">
-      <Card className="w-full max-w-md rounded-lg shadow-lg border">
-        <CardHeader>
-          <CardTitle className="text-2xl text-center">Todo App</CardTitle>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/10 via-background to-secondary/10 p-4">
+      <Card className="w-full max-w-md rounded-2xl shadow-2xl border-none bg-card/80 backdrop-blur-sm">
+        <CardHeader className="pt-8">
+          <Logo />
+          <CardTitle className="text-muted-foreground text-sm font-medium text-center">Manage your tasks effortlessly</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-6 pt-4">
           <AddTodo onAdd={addTodo} />
           <TodoList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
         </CardContent>
         {todos.length > 0 && (
-          <CardFooter>
-            <Button variant="destructive" className="w-full" onClick={clearAll}>
-              Clear All
+          <CardFooter className="pb-8">
+            <Button 
+              variant="outline" 
+              className="w-full rounded-xl border-destructive/20 text-destructive hover:bg-destructive hover:text-destructive-foreground transition-all duration-300" 
+              onClick={clearAll}
+            >
+              Clear All Tasks
             </Button>
           </CardFooter>
         )}
