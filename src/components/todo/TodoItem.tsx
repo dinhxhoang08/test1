@@ -21,12 +21,9 @@ export const TodoItem = ({
   onDelete,
 }: TodoItemProps) => {
   return (
-    <div className="flex items-center justify-between p-2 border rounded-md bg-card">
+    <div className="flex items-center justify-between p-2 border rounded-lg bg-card hover:bg-muted transition-colors">
       <div className="flex items-center gap-2">
-        <Checkbox
-          checked={completed}
-          onCheckedChange={() => onToggle(id)}
-        />
+        <Checkbox checked={completed} onCheckedChange={() => onToggle(id)} />
         <span className={completed ? "line-through text-muted-foreground" : ""}>
           {title}
         </span>

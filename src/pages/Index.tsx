@@ -11,13 +11,11 @@ interface Todo {
 }
 
 const Index = () => {
-  // Initialize state from localStorage if available
   const [todos, setTodos] = useState<Todo[]>(() => {
     const saved = localStorage.getItem("dyad-todo-items");
     return saved ? JSON.parse(saved) : [];
   });
 
-  // Save todos to localStorage whenever they change
   useEffect(() => {
     localStorage.setItem("dyad-todo-items", JSON.stringify(todos));
   }, [todos]);
@@ -38,8 +36,8 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 to-background p-4">
+      <Card className="w-full max-w-md rounded-lg shadow-lg border">
         <CardHeader>
           <CardTitle className="text-2xl text-center">Todo App</CardTitle>
         </CardHeader>

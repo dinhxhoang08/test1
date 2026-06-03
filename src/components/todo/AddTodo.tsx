@@ -30,8 +30,11 @@ export const AddTodo = ({ onAdd }: AddTodoProps) => {
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         onKeyDown={handleKeyPress}
+        className="focus-visible:ring-2 focus-visible:ring-primary"
       />
-      <Button onClick={handleAdd}>Add</Button>
+      <Button variant="default" onClick={handleAdd}>
+        Add
+      </Button>
     </div>
   );
 };
